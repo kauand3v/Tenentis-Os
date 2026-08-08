@@ -1097,3 +1097,198 @@ Copy `.env.example` to `.env` and set:
 
 ## 🔌 Extensões e Conectores
 - [Conector Shopify](https://github.com/seu-usuario/tenentis-shopify-connector) – importa pedidos automaticamente (projeto independente, com README bilíngue)
+---
+
+
+# ☁️ Tenentis OS on AWS – Cloud-Native Deployment & Integration Guide
+# ☁️ Tenentis OS na AWS – Guia de Deployment Cloud‑Native e Integração
+
+🇧🇷 Português | 🇺🇸 English
+
+📑 **Índice / Table of Contents**
+- [🇧🇷 Visão Geral](#-visão-geral)
+- [🇧🇷 Mapeamento de Serviços AWS](#-mapeamento-de-serviços-aws)
+- [🇧🇷 Segurança e Compliance](#-segurança-e-compliance)
+- [🇧🇷 Observabilidade e Resiliência](#-observabilidade-e-resiliência)
+- [🇧🇷 IA e Machine Learning](#-ia-e-machine-learning)
+- [🇧🇷 Infraestrutura como Código (IaC)](#-infraestrutura-como-código-iac)
+- [🇺🇸 Overview](#-overview)
+- [🇺🇸 AWS Services Mapping](#-aws-services-mapping)
+- [🇺🇸 Security & Compliance](#-security--compliance)
+- [🇺🇸 Observability & Resilience](#-observability--resilience)
+- [🇺🇸 AI & Machine Learning](#-ai--machine-learning)
+- [🇺🇸 Infrastructure as Code (IaC)](#-infrastructure-as-code-iac)
+
+---
+
+## 🇧🇷 Visão Geral
+
+Esta extensão transforma o **Tenentis OS** em uma plataforma SaaS nativa da nuvem, utilizando serviços gerenciados da **AWS** para máxima escalabilidade, segurança e inteligência. Cada componente do sistema (API, Workers, Banco de Dados, IA, Mensageria) é mapeado para um serviço AWS equivalente, mantendo a arquitetura multi‑tenant e o isolamento de dados que definem o Tenentis OS.
+
+### 🎯 Objetivos
+- **Escalabilidade elástica** – auto scaling de containers e serverless.
+- **Segurança corporativa** – criptografia, segredos, WAF e trilhas de auditoria.
+- **Observabilidade integrada** – tracing, métricas e logs centralizados.
+- **Dados inteligentes** – ETL, consultas analíticas e dashboards.
+- **Deploy com um clique** – CloudFormation e ECS/EKS.
+
+---
+
+## 🇧🇷 Mapeamento de Serviços AWS
+
+| Componente Original | AWS Service | Descrição |
+|---------------------|-------------|-----------|
+| API Node.js (Express) | **AWS Fargate / ECS** + **Application Load Balancer** | Containers serverless com auto scaling e HTTPS gerenciado. |
+| Workers Java (Spring Boot) | **AWS ECS / EKS** ou **AWS Lambda** (se tarefas curtas) | Processamento assíncrono escalável com Virtual Threads. |
+| PostgreSQL (RLS + JSONB) | **Amazon RDS for PostgreSQL** (Multi‑AZ) | Banco de dados gerenciado com backups, failover e segurança. |
+| Redis (cache / sessão) | **Amazon ElastiCache for Redis** | Cache de baixa latência com suporte a Streams (para SentinelFlux). |
+| RabbitMQ / Kafka | **Amazon MQ** (RabbitMQ) ou **Amazon MSK** (Kafka) | Mensageria gerenciada com alta disponibilidade. |
+| Docker / Compose local | **AWS ECS (EC2 ou Fargate)** + **ECR** (registro de imagens) | Orquestração de produção com rede privada e Service Discovery. |
+| Next.js Frontend | **AWS Amplify** ou **S3 + CloudFront** | Hospedagem de frontend com CDN global e CI/CD integrado. |
+| Armazenamento de arquivos | **Amazon S3** | Documentos, logs, exports, com criptografia e versionamento. |
+| RAG Engine (Qdrant) | **Amazon OpenSearch Service** ou **Amazon Bedrock + RDS** | Busca vetorial gerenciada e knowledge bases para IA. |
+| LangChain / OpenAI | **Amazon Bedrock** (Claude, Llama) | LLMs totalmente gerenciados, sem exposição de chaves críticas. |
+| GitHub Actions CI/CD | **AWS CodePipeline / CodeBuild** | Pipelines de entrega contínua nativos da AWS. |
+| IaC (Terraform) | **AWS CloudFormation** ou **AWS CDK** (TypeScript) | Infraestrutura como código declarativa e segura. |
+
+---
+
+## 🇧🇷 Segurança e Compliance
+
+| Camada | AWS Service | Função |
+|--------|-------------|--------|
+| Autenticação JWT | **Amazon Cognito** | User pools, token validation e integração com API Gateway. |
+| Gerenciamento de Segredos | **AWS Secrets Manager** | Armazena DATABASE_URL, JWT_SECRET, chaves de APIs. |
+| Criptografia de dados | **AWS KMS** | Encriptação em repouso e em trânsito (S3, RDS, SQS). |
+| Proteção de borda | **AWS WAF + Shield** | Firewall de aplicação web, mitigação de DDoS. |
+| Isolamento de rede | **Amazon VPC** | Sub-redes públicas/privadas, Security Groups, Network ACLs. |
+| Auditoria | **AWS CloudTrail** + **AWS Config** | Registro de todas as operações e avaliação de conformidade. |
+| RLS extra (nível de banco) | **RDS IAM Database Authentication** | Autenticação no banco sem senhas fixas. |
+
+Esses serviços elevam o isolamento multi‑tenant a padrões **SOC 2** e **Zero Trust**, mantendo a filosofia original do Tenentis OS.
+
+---
+
+## 🇧🇷 Observabilidade e Resiliência
+
+- **Métricas e alarmes:** **Amazon CloudWatch** com dashboards personalizados para latência, erros e uso de CPU.
+- **Tracing distribuído:** **AWS X‑Ray** integrado ao código (via SDK) – rastreia requisições do API Gateway até o banco.
+- **Logs centralizados:** **CloudWatch Logs** + **Amazon OpenSearch** (ELK gerenciado).
+- **Resiliência:** **Auto Scaling Groups**, **Application Auto Scaling** nos serviços ECS e Lambda.
+- **Autocura:** O **SentinelFlux** pode ser acoplado ao **Amazon EventBridge** para ações orquestradas (scale‑out, restart) usando **AWS Lambda**.
+
+---
+
+## 🇧🇷 IA e Machine Learning
+
+- **LLMs com isolamento por tenant:** **Amazon Bedrock** (Claude, Llama) – invoca modelos via API com orçamento e segurança de dados.
+- **RAG gerenciado:** **Amazon OpenSearch Service** (vector search) + **Amazon S3** (documentos) – sem precisar manter Qdrant.
+- **Detecção de anomalias:** **Amazon SageMaker** com modelos auto‑treinados por tenant, exportando métricas para o **Drift‑Guard**.
+- **Processamento de linguagem natural:** **Amazon Comprehend** para extração de entidades e sentimentos nos portais.
+
+---
+
+## 🇧🇷 Infraestrutura como Código (IaC)
+
+Todo o ambiente pode ser provisionado com um template **AWS CloudFormation** ou **CDK**, declarando:
+- VPC e sub-redes
+- ECS Cluster e serviços (API + Workers)
+- RDS PostgreSQL
+- ElastiCache Redis
+- Cognito User Pool
+- S3 Buckets e CloudFront
+- CodePipeline para CI/CD
+
+Basta executar:
+```bash
+aws cloudformation deploy --template-file tenentis-aws.yaml --stack-name tenentis-prod
+```
+E ter todo o Tenentis OS rodando na nuvem em minutos.
+
+---
+
+## 🇺🇸 Overview
+
+This extension transforms **Tenentis OS** into a cloud‑native SaaS platform using **AWS managed services** for maximum scalability, security, and intelligence. Every system component (API, Workers, Database, AI, Messaging) is mapped to an equivalent AWS service, preserving the multi‑tenant architecture and data isolation that define Tenentis OS.
+
+### 🎯 Goals
+- **Elastic scalability** – container auto scaling and serverless.
+- **Enterprise security** – encryption, secrets, WAF, and audit trails.
+- **Integrated observability** – centralized tracing, metrics, and logs.
+- **Smart data** – ETL, analytical queries, and dashboards.
+- **One‑click deploy** – CloudFormation and ECS/EKS.
+
+---
+
+## 🇺🇸 AWS Services Mapping
+
+| Original Component | AWS Service | Description |
+|--------------------|-------------|-------------|
+| API Node.js (Express) | **AWS Fargate / ECS** + **Application Load Balancer** | Serverless containers with auto scaling and managed HTTPS. |
+| Java Workers (Spring Boot) | **AWS ECS / EKS** or **AWS Lambda** (short tasks) | Scalable async processing with Virtual Threads. |
+| PostgreSQL (RLS + JSONB) | **Amazon RDS for PostgreSQL** (Multi‑AZ) | Managed database with backups, failover, and security. |
+| Redis (cache / session) | **Amazon ElastiCache for Redis** | Low‑latency cache with Streams support (for SentinelFlux). |
+| RabbitMQ / Kafka | **Amazon MQ** (RabbitMQ) or **Amazon MSK** (Kafka) | Managed messaging with high availability. |
+| Docker / local Compose | **AWS ECS (EC2 or Fargate)** + **ECR** (image registry) | Production orchestration with private networking and Service Discovery. |
+| Next.js Frontend | **AWS Amplify** or **S3 + CloudFront** | Frontend hosting with global CDN and integrated CI/CD. |
+| File storage | **Amazon S3** | Documents, logs, exports with encryption and versioning. |
+| RAG Engine (Qdrant) | **Amazon OpenSearch Service** or **Amazon Bedrock + RDS** | Managed vector search and AI knowledge bases. |
+| LangChain / OpenAI | **Amazon Bedrock** (Claude, Llama) | Fully managed LLMs, no key exposure. |
+| GitHub Actions CI/CD | **AWS CodePipeline / CodeBuild** | Native AWS continuous delivery pipelines. |
+| IaC (Terraform) | **AWS CloudFormation** or **AWS CDK** (TypeScript) | Declarative, secure Infrastructure as Code. |
+
+---
+
+## 🇺🇸 Security & Compliance
+
+| Layer | AWS Service | Role |
+|-------|-------------|------|
+| JWT Authentication | **Amazon Cognito** | User pools, token validation, API Gateway integration. |
+| Secrets Management | **AWS Secrets Manager** | Stores DATABASE_URL, JWT_SECRET, API keys. |
+| Data Encryption | **AWS KMS** | Encryption at rest and in transit (S3, RDS, SQS). |
+| Edge Protection | **AWS WAF + Shield** | Web application firewall, DDoS mitigation. |
+| Network Isolation | **Amazon VPC** | Public/private subnets, Security Groups, Network ACLs. |
+| Auditing | **AWS CloudTrail** + **AWS Config** | Full operation logging and compliance assessment. |
+| Extra RLS (DB level) | **RDS IAM Database Authentication** | Password‑less database authentication. |
+
+These services elevate multi‑tenant isolation to **SOC 2** and **Zero Trust** standards, staying true to Tenentis OS’s original philosophy.
+
+---
+
+## 🇺🇸 Observability & Resilience
+
+- **Metrics and alarms:** **Amazon CloudWatch** with custom dashboards for latency, errors, and CPU.
+- **Distributed tracing:** **AWS X‑Ray** SDK integration – traces requests from API Gateway to database.
+- **Centralized logs:** **CloudWatch Logs** + **Amazon OpenSearch** (managed ELK).
+- **Resilience:** **Auto Scaling Groups**, **Application Auto Scaling** on ECS and Lambda services.
+- **Self‑healing:** **SentinelFlux** can be hooked to **Amazon EventBridge** for orchestrated actions (scale‑out, restart) using **AWS Lambda**.
+
+---
+
+## 🇺🇸 AI & Machine Learning
+
+- **Tenant‑isolated LLMs:** **Amazon Bedrock** (Claude, Llama) – model invocation via API with cost and data security.
+- **Managed RAG:** **Amazon OpenSearch Service** (vector search) + **Amazon S3** (documents) – no need to maintain Qdrant.
+- **Anomaly detection:** **Amazon SageMaker** with per‑tenant auto‑trained models, feeding **Drift‑Guard**.
+- **Natural language processing:** **Amazon Comprehend** for entity extraction and sentiment in the portals.
+
+---
+
+## 🇺🇸 Infrastructure as Code (IaC)
+
+The full environment can be provisioned with an **AWS CloudFormation** or **CDK** template, declaring:
+- VPC and subnets
+- ECS Cluster and services (API + Workers)
+- RDS PostgreSQL
+- ElastiCache Redis
+- Cognito User Pool
+- S3 Buckets and CloudFront
+- CodePipeline for CI/CD
+
+Just run:
+```bash
+aws cloudformation deploy --template-file tenentis-aws.yaml --stack-name tenentis-prod
+```
+And your entire Tenentis OS is running on the cloud in minutes.
+
+---
