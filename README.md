@@ -162,6 +162,42 @@ The broader project concept includes tenant-aware RAG, vector search, document p
 
 AI-generated output must not be trusted as an authorization decision or be allowed to bypass tenant-scoped data access.
 
+
+## Application Modules
+
+Tenentis OS is designed as a modular foundation for
+multi-tenant SaaS applications.
+
+The platform separates shared infrastructure concerns
+from business-specific application functionality.
+
+The core platform is responsible for:
+
+- Tenant and organization management.
+- User identity and membership.
+- Authentication and authorization.
+- Tenant-scoped data access.
+- Database isolation and security policies.
+- Shared infrastructure and platform services.
+
+Application modules can introduce domain-specific
+functionality without coupling business logic to the
+underlying tenancy infrastructure.
+
+### Planned Modules
+
+| Module | Purpose | Status |
+|---|---|---|
+| CRM | Customer, lead and sales pipeline management | Planned |
+| Conversations | Shared inbox and customer communication | Planned |
+| Automation | Event-driven workflows and business rules | Planned |
+| AI Assistant | AI-powered workflows and agent integration | Planned |
+| Billing | Subscription management and usage entitlements | Planned |
+
+These modules represent architectural directions.
+They should not be considered implemented until their
+code, integrations and tests are available.
+
 ## Technology direction
 
 The repository and its design documentation refer to the following technologies. This table describes the **documented technology direction**, not a verified statement that every dependency is installed or every integration is working.
