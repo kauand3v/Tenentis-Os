@@ -344,6 +344,24 @@ The roadmap prioritizes a small, testable multi-tenant core before adding additi
 - Evaluate AI/RAG features with tenant-isolation and privacy tests.
 - Publish cloud deployment templates only after validating them in a reproducible environment.
 
+### Phase 6 — Modular Application Architecture
+
+- Define module boundaries and contracts.
+- Establish shared interfaces for platform services.
+- Define tenant-aware module registration.
+- Implement module-level authorization.
+- Establish module configuration and lifecycle rules.
+
+### Phase 7 — CRM Reference Module
+
+- Implement customer and contact management.
+- Add lead and opportunity management.
+- Implement configurable sales pipelines.
+- Add tasks and activity history.
+- Define tenant-scoped CRM data access.
+- Add integration tests for module isolation.
+  
+
 ## Related design documents
 
 The original README contained several separate documents. They should live outside the main product overview:
