@@ -384,7 +384,9 @@ Do not submit secrets, real customer data, or unredacted production logs.
 
 ## License
 
-The previous README stated that the project used the MIT License, but a `LICENSE` file was not visible in the repository root listing when this documentation was reviewed. Add and verify the intended license file before publishing a license badge or making a definitive licensing claim.
+The project's licensing terms have not yet been finalized.
+Refer to the repository's LICENSE file before using,
+modifying, or distributing the software.
 
 ## Author
 
